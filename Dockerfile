@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 # ---------- Étape 1 : build des dépendances ----------
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # ---------- Étape 2 : image finale minimale ----------
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 LABEL org.opencontainers.image.source="https://github.com/Aj3036max/devsecops-pipeline" \
       org.opencontainers.image.description="API Flask durcie - démo pipeline DevSecOps"
